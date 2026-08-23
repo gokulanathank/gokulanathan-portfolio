@@ -1,0 +1,193 @@
+/* Projects — Editorial numbered presentation */
+
+.projects__list {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: var(--sp-4);
+    align-items: start;
+    padding: var(--sp-8) 0;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    transition: padding var(--dur) var(--ease);
+}
+
+.project-item:first-child {
+    border-top: 1px solid var(--rule);
+}
+
+.project-item:hover {
+    padding-inline: var(--sp-4);
+}
+
+/* Schematic CV-style bounding box fragments */
+.project-item::before,
+.project-item::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease),
+        transform var(--dur) var(--ease);
+}
+
+.project-item::before {
+    top: var(--sp-6);
+    left: 0;
+    border-top: 1px solid var(--accent);
+    border-left: 1px solid var(--accent);
+    transform: translate(-5px, -5px);
+}
+
+.project-item::after {
+    bottom: var(--sp-6);
+    right: 0;
+    border-bottom: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+    transform: translate(5px, 5px);
+}
+
+.project-item:hover::before,
+.project-item:hover::after {
+    opacity: 0.6;
+    transform: translate(0, 0);
+}
+
+/* Project number — editorial rhythm */
+.project-item__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    opacity: 0.5;
+    padding-top: 4px;
+}
+
+.project-item:hover .project-item__num {
+    opacity: 1;
+}
+
+.project-item__content {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: var(--sp-8);
+    align-items: start;
+}
+
+.project-item__left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+}
+
+.project-item__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    transition: color var(--dur) var(--ease), text-shadow var(--dur) var(--ease);
+}
+
+.project-item:hover .project-item__title {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(196, 148, 60, 0.4);
+}
+
+/* Structural Interaction - Tags Shift Up */
+.project-item__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    transition: transform var(--dur) var(--ease);
+}
+
+.project-item:hover .project-item__tags {
+    transform: translateY(-4px);
+}
+
+/* HUD Overlay */
+.project-hud {
+    position: absolute;
+    bottom: var(--sp-4);
+    left: var(--sp-4);
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 10;
+    transform: translateY(10px);
+}
+
+.project-item:hover .project-hud {
+    opacity: 0.7;
+    transform: translateY(0);
+}
+
+.project-hud__row {
+    border-bottom: 1px dotted rgba(196, 148, 60, 0.4);
+    padding-bottom: 2px;
+}
+
+.project-item__arrow {
+    font-size: var(--text-base);
+    color: var(--text-faint);
+    transition: color var(--dur-fast) var(--ease),
+        transform var(--dur) var(--ease);
+}
+
+.project-item:hover .project-item__arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+}
+
+.project-item__desc {
+    font-size: var(--text-sm);
+    color: var(--text-sub);
+    line-height: 1.6;
+}
+
+.project-item__right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    align-items: flex-start;
+}
+
+.project-item__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+@media (max-width: 767px) {
+    .project-item {
+        grid-template-columns: 1fr;
+    }
+
+    .project-item__num {
+        display: none;
+    }
+
+    .project-item__content {
+        grid-template-columns: 1fr;
+        gap: var(--sp-3);
+    }
+}

@@ -1,0 +1,206 @@
+/* ══════════════════════════════════════════════
+   HERO — Editorial Composition
+   ══════════════════════════════════════════════ */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: var(--sp-16);
+    padding-bottom: var(--sp-12);
+    background-image: url('/images/gokul-hero-cropped.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero__container {
+    max-width: var(--max-w);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--sp-12);
+    align-items: center;
+}
+
+/* ── Left: Identity & Text ── */
+
+.hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    position: relative;
+    z-index: 1;
+}
+
+.hero__role {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.hero__role span {
+    color: var(--accent);
+}
+
+.hero__name {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--text);
+}
+
+/* "anathan.k" on second line, lighter weight */
+.hero__name-rest {
+    display: block;
+    font-weight: 600;
+    color: var(--text-sub);
+}
+
+.hero__desc {
+    font-size: var(--text-md);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-sub);
+    max-width: 400px;
+}
+
+.hero__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    padding-top: var(--sp-2);
+}
+
+.hero__cta {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    transition: gap var(--dur) var(--ease);
+}
+
+.hero__cta:hover {
+    gap: var(--sp-3);
+}
+
+.hero__cta-sep {
+    width: 1px;
+    height: 14px;
+    background: var(--rule-hover);
+}
+
+.hero__cta--ghost {
+    font-weight: 500;
+    color: var(--text-dim);
+}
+
+.hero__cta--ghost:hover {
+    color: var(--text-sub);
+}
+
+/* ── Right: Portrait — Cinematic Composition ── */
+
+/* Removed leftover portrait properties */
+
+/* ── Scroll cue ── */
+
+.hero__scroll {
+    position: absolute;
+    bottom: var(--sp-6);
+    left: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+}
+
+.hero__scroll-line {
+    width: 28px;
+    height: 1px;
+    background: var(--rule-hover);
+}
+
+.hero__scroll-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+/* ── Coordinate detail — discovered, not announced ── */
+.hero__coord {
+    position: absolute;
+    top: var(--sp-24);
+    right: var(--gutter);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    opacity: 0.5;
+}
+
+/* ══ Responsive ══ */
+
+@media (max-width: 991px) {
+    .hero__grid {
+        grid-template-columns: 1fr;
+        gap: var(--sp-10);
+    }
+
+    .hero__coord {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero {
+        padding-top: var(--sp-24);
+        min-height: auto;
+    }
+
+    .hero__portrait {
+        max-width: 200px;
+    }
+
+    .hero__portrait-img-wrap {
+        aspect-ratio: 4 / 5;
+    }
+
+    .hero__portrait-img {
+        object-position: center 15%;
+        transform: scale(1.35);
+        /* Back off scaling on mobile to preserve vertical bounds */
+        transform-origin: center 20%;
+    }
+
+    .hero__scroll {
+        display: none;
+    }
+
+    .hero__name {
+        font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .hero__portrait-label {
+        display: none;
+    }
+}

@@ -1,0 +1,101 @@
+/* ============================================
+   DESIGN TOKENS — Visual Identity
+   ============================================
+   Gokul anathan.k
+   Deep charcoal + warm ivory + selective amber
+   ============================================ */
+
+:root {
+  /* ── Surface ── */
+  --bg: #111113;
+  --bg-raised: #18181b;
+  --bg-surface: #1e1e22;
+  --bg-warm: #151412;
+  --bg-cool: #121318;
+
+  /* ── Text ── */
+  --text: #e6e1d8;
+  --text-sub: #9e978b;
+  --text-dim: #5e594f;
+  --text-faint: #343129;
+
+  /* ── Accent (signature detail only) ── */
+  --accent: #c4943c;
+  --accent-soft: rgba(196, 148, 60, 0.12);
+  --accent-softer: rgba(196, 148, 60, 0.06);
+
+  /* ── Structural ── */
+  --rule: rgba(230, 225, 216, 0.06);
+  --rule-hover: rgba(230, 225, 216, 0.10);
+  --grid-line: rgba(230, 225, 216, 0.025);
+  --grid-line-accent: rgba(196, 148, 60, 0.04);
+
+  /* ── Status ── */
+  --built: #5a9e6f;
+  --building: #c4943c;
+  --exploring: #7889a0;
+
+  /* ── Type ── */
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Fira Code', monospace;
+
+  --text-2xs: 0.625rem;
+  /* 10px */
+  --text-xs: 0.6875rem;
+  /* 11px */
+  --text-sm: 0.8125rem;
+  /* 13px */
+  --text-base: 0.9375rem;
+  /* 15px */
+  --text-md: 1.0625rem;
+  /* 17px */
+  --text-lg: 1.25rem;
+  /* 20px */
+  --text-xl: 1.5rem;
+  /* 24px */
+  --text-2xl: 2rem;
+  /* 32px */
+  --text-3xl: 2.5rem;
+  /* 40px */
+  --text-4xl: 3.25rem;
+  /* 52px */
+  --text-hero: clamp(3.5rem, 8.5vw, 7.5rem);
+
+  /* ── Spacing ── */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+  --sp-section: clamp(6rem, 14vh, 10rem);
+
+  /* ── Layout ── */
+  --max-w: 1120px;
+  --max-w-narrow: 680px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* ── Radius ── */
+  --r-sm: 2px;
+
+  /* ── Motion ── */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --dur-fast: 150ms;
+  --dur: 300ms;
+  --dur-slow: 500ms;
+
+  /* ── Z ── */
+  --z-bg: -1;
+  --z-nav: 100;
+  --z-modal: 200;
+  --z-preloader: 500;
+  --z-cursor: 900;
+}

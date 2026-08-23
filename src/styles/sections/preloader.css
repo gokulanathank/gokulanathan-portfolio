@@ -1,0 +1,96 @@
+/* ══════════════════════════════════════════════
+   PRELOADER — Cinematic Identity Reveal
+   ══════════════════════════════════════════════ */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-preloader);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.preloader__veil {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    z-index: 1;
+}
+
+.preloader__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.preloader__text-wrap {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Updated Name Split for G Transformation */
+.preloader__name {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-3xl), 6vw, var(--text-hero));
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    /* Less dramatic tracking for solid text */
+    color: var(--text);
+    white-space: nowrap;
+    display: flex;
+    align-items: baseline;
+    opacity: 1;
+    /* Wrapper holds opacity 1, children spans handle invisible offsets */
+}
+
+/* G Wrapper housing the native font styling securely */
+.preloader__g-letter {
+    display: inline-block;
+    position: relative;
+    will-change: transform, opacity;
+}
+
+.preloader__rest-name {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+.preloader__tags {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: rgba(220, 220, 230, 0.4);
+    margin-top: 1rem;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.preloader__progress {
+    position: absolute;
+    bottom: 10%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    z-index: 2;
+    opacity: 0;
+}
+
+.preloader__progress-line {
+    height: 100%;
+    width: 0%;
+    background: rgba(220, 220, 230, 0.3);
+}
+
+.preloader.is-done {
+    pointer-events: none;
+    display: none;
+}

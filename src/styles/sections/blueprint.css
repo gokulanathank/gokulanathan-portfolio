@@ -1,0 +1,91 @@
+/* ============================================
+   BLUEPRINT SYSTEM — Structural Lines & Nodes
+   ============================================
+   Subtle technical references woven through the UI.
+   DATA -> MODEL -> PROJECT -> CREATIVE -> CONTACT
+   ============================================ */
+
+/* ── Global Blueprint Line ── */
+.blueprint-path {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--gutter);
+    width: 1px;
+    background: var(--grid-line-accent);
+    z-index: 0;
+    /* Behind content */
+    pointer-events: none;
+}
+
+/* Add nodes on the blueprint path */
+.blueprint-node {
+    position: absolute;
+    left: -2px;
+    /* Center 5px dot on 1px line */
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.blueprint-node--square {
+    border-radius: 0;
+    width: 4px;
+    height: 4px;
+    left: -1.5px;
+}
+
+/* ── Crosshairs & Measurements ── */
+.blueprint-crosshair {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.blueprint-crosshair::before,
+.blueprint-crosshair::after {
+    content: '';
+    position: absolute;
+    background: var(--text-faint);
+}
+
+.blueprint-crosshair::before {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    transform: translateY(-50%);
+}
+
+.blueprint-crosshair::after {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transform: translateX(-50%);
+}
+
+.blueprint-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    position: absolute;
+}
+
+/* ── 3D Canvas Background ── */
+.blueprint-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.85;
+    /* adjustable for brightness */
+}

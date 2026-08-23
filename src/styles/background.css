@@ -1,0 +1,103 @@
+/* ============================================
+   LIVING EDITORIAL GRID — Background System
+   ============================================
+   Layer 1: Deep charcoal base (body bg)
+   Layer 2: Film grain texture (CSS noise)
+   Layer 3: Large low-contrast grid
+   Layer 4: Thin technical lines
+   Layer 5: Coordinate metadata (via HTML)
+   Layer 6: Atmospheric tonal variation (per-section)
+   ============================================ */
+
+/* ── Grid overlay on body ── */
+.editorial-bg {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-bg);
+    pointer-events: none;
+    overflow: hidden;
+    /* Soft atmospheric glow transitioning to #0a0a0c at the edges */
+    background: radial-gradient(circle at 50% 40%, rgba(25, 23, 21, 1) 0%, #0a0a0c 80%);
+}
+
+/* Layer 2: Film grain — pure CSS noise */
+.editorial-bg__grain {
+    position: absolute;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    opacity: 0.018;
+    animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    10% {
+        transform: translate(-5%, -10%);
+    }
+
+    20% {
+        transform: translate(-15%, 5%);
+    }
+
+    30% {
+        transform: translate(7%, -25%);
+    }
+
+    40% {
+        transform: translate(-5%, 25%);
+    }
+
+    50% {
+        transform: translate(-15%, 10%);
+    }
+
+    60% {
+        transform: translate(15%, 0);
+    }
+
+    70% {
+        transform: translate(0, 15%);
+    }
+
+    80% {
+        transform: translate(3%, 35%);
+    }
+
+    90% {
+        transform: translate(-10%, 10%);
+    }
+}
+
+/* Layer 3 and 4 (2D Grids) disabled in favor of Three.js Grid */
+.editorial-bg__grid,
+.editorial-bg__marks {
+    display: none;
+}
+
+/* Layer 6: Atmospheric tonal — extreme subtlety */
+.editorial-bg__atmosphere {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, var(--accent), transparent 60%);
+    opacity: 0.02;
+    /* Nearly imperceptible warmth */
+    mix-blend-mode: color-dodge;
+    transition: opacity 2s ease;
+}
+
+/* ── Per-section atmosphere via data attributes ── */
+/* Applied by JS as user scrolls */
+
+@media (prefers-reduced-motion: reduce) {
+    .editorial-bg__grain {
+        animation: none;
+    }
+}

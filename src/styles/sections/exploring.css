@@ -1,0 +1,137 @@
+/* ══════════════════════════════════════════════
+   CURRENTLY EXPLORING — Distinctive & Personal
+   ══════════════════════════════════════════════ */
+
+.exploring__intro {
+    font-size: var(--text-base);
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 480px;
+    margin-bottom: var(--sp-8);
+}
+
+.exploring__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--rule);
+}
+
+.exploring-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--sp-5);
+    padding: var(--sp-5) var(--sp-6);
+    background: var(--bg);
+    transition: background var(--dur) var(--ease);
+}
+
+.exploring-card:hover {
+    background: var(--bg-raised);
+}
+
+.exploring-card__icon {
+    font-size: var(--text-xs);
+    color: var(--accent);
+    opacity: 0.6;
+    width: 20px;
+    text-align: center;
+}
+
+.exploring-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.exploring-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text);
+}
+
+.exploring-card__desc {
+    font-size: var(--text-sm);
+    color: var(--text-dim);
+}
+
+.exploring-card__badge {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--exploring);
+    padding: 3px var(--sp-2);
+    border: 1px solid var(--grid-line-accent);
+    /* flatter structural border */
+    background: transparent;
+    border-radius: 0;
+    /* flat blueprint style */
+    opacity: 0.6;
+    white-space: nowrap;
+}
+
+/* Video Edit track lines */
+.exploring-card[data-blueprint="video"]::before {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: var(--sp-6);
+    right: var(--sp-6);
+    height: 1px;
+    background: repeating-linear-gradient(to right, transparent, transparent 10px, var(--grid-line-accent) 10px, var(--grid-line-accent) 12px);
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease);
+}
+
+.exploring-card[data-blueprint="video"]:hover::before {
+    opacity: 1;
+}
+
+/* Design Blueprint node marks */
+.exploring-card[data-blueprint="design"]::before,
+.exploring-card[data-blueprint="design"]::after {
+    content: '+';
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: var(--accent);
+    opacity: 0.2;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease);
+}
+
+.exploring-card[data-blueprint="design"]::before {
+    top: 6px;
+    left: 6px;
+}
+
+.exploring-card[data-blueprint="design"]::after {
+    bottom: 6px;
+    right: 6px;
+}
+
+.exploring-card[data-blueprint="design"]:hover::before,
+.exploring-card[data-blueprint="design"]:hover::after {
+    opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+    .exploring-card {
+        grid-template-columns: auto 1fr;
+        gap: var(--sp-3);
+        padding: var(--sp-4);
+    }
+
+    .exploring-card__badge {
+        grid-column: 2;
+    }
+
+    .exploring-card__icon {
+        display: none;
+    }
+}

@@ -1,0 +1,159 @@
+/* ══════════════════════════════════════════════
+   SKILLS / TECHNICAL UNIVERSE — Interactive
+   ══════════════════════════════════════════════ */
+
+.skills__universe {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--sp-8);
+    min-height: 200px;
+}
+
+/* ── Category buttons ── */
+
+.skills__categories {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    border-right: 1px solid var(--rule);
+    padding-right: var(--sp-8);
+}
+
+.skills__cat-btn {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-dim);
+    text-align: left;
+    padding: var(--sp-3) var(--sp-4);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: var(--r-sm);
+    position: relative;
+    transition: color var(--dur-fast) var(--ease),
+        background var(--dur-fast) var(--ease);
+    white-space: nowrap;
+}
+
+.skills__cat-btn:hover {
+    color: var(--text-sub);
+    background: var(--accent-softer);
+}
+
+.skills__cat-btn.is-active {
+    color: var(--text);
+    background: var(--accent-soft);
+}
+
+.skills__cat-btn.is-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 1px;
+}
+
+/* ── Panel ── */
+
+.skills__panel {
+    display: flex;
+    align-items: flex-start;
+    padding: var(--sp-4) 0;
+    width: 100%;
+}
+
+.skills__panel-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 1px;
+    background: var(--rule-hover);
+    /* Creates 1px borders between items */
+    border: 1px solid var(--rule-hover);
+    width: 100%;
+    animation: skillsFadeIn 0.3s var(--ease);
+}
+
+.skills__panel-items[hidden] {
+    display: none;
+}
+
+@keyframes skillsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skills__skill {
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    padding: var(--sp-3) var(--sp-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-sub);
+    transition: color var(--dur-fast) var(--ease),
+        background var(--dur-fast) var(--ease);
+}
+
+.skills__skill::before {
+    content: '+';
+    color: var(--text-faint);
+    margin-right: var(--sp-2);
+    font-size: 8px;
+    transition: color var(--dur-fast) var(--ease);
+}
+
+.skills__skill:hover {
+    color: var(--text);
+    background: var(--accent-softer);
+}
+
+.skills__skill:hover::before {
+    color: var(--accent);
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 767px) {
+    .skills__universe {
+        grid-template-columns: 1fr;
+        gap: var(--sp-5);
+    }
+
+    .skills__categories {
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding-right: 0;
+        padding-bottom: var(--sp-4);
+        gap: var(--sp-1);
+    }
+
+    .skills__cat-btn {
+        font-size: var(--text-2xs);
+        padding: var(--sp-2) var(--sp-3);
+    }
+
+    .skills__cat-btn.is-active::before {
+        top: auto;
+        bottom: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 2px;
+    }
+}

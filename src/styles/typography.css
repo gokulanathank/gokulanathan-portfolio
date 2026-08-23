@@ -1,0 +1,86 @@
+/* ============================================
+   TYPOGRAPHY — Syne + IBM Plex Mono
+   ============================================
+   Display: Syne — distinctive, geometric, editorial
+   Utility: IBM Plex Mono — clean, technical
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap');
+
+/* ── Base ── */
+
+body {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--text);
+    background-color: var(--bg);
+    font-feature-settings: 'kern' 1;
+}
+
+/* ── Display — identity, large headings ── */
+
+.t-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.t-heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+}
+
+.t-subheading {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+}
+
+/* ── Body ── */
+
+.t-body {
+    font-size: var(--text-md);
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--text-sub);
+}
+
+.t-lead {
+    font-size: clamp(var(--text-md), 2vw, var(--text-lg));
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text-sub);
+}
+
+/* ── Mono — labels, metadata, technical ── */
+
+.t-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.t-mono-accent {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* ── Selection ── */
+
+::selection {
+    background-color: var(--accent);
+    color: var(--bg);
+}

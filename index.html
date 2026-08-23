@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Gokul anathan.k — AI & Data Science</title>
+  <meta name="description"
+    content="Portfolio of Gokul anathan.k — AI & Data Science student building and exploring intelligent applications." />
+
+  <meta property="og:title" content="Gokul anathan.k — AI & Data Science" />
+  <meta property="og:description"
+    content="AI & Data Science student building and exploring intelligent applications." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body>
+
+  <!-- ▒ LIVING EDITORIAL GRID — Background ▒ -->
+  <div class="editorial-bg" aria-hidden="true">
+    <canvas id="blueprint-canvas" class="blueprint-canvas"></canvas>
+    <div class="editorial-bg__grain"></div>
+    <div class="editorial-bg__grid"></div>
+    <div class="editorial-bg__marks"></div>
+    <div class="editorial-bg__atmosphere" id="bg-atmosphere"></div>
+    <div class="blueprint-path" id="global-blueprint-path">
+      <div class="blueprint-node" style="top: 15vh;"></div>
+      <div class="blueprint-label" style="top: 15.5vh; left: 10px;">INITIALIZE</div>
+    </div>
+  </div>
+
+  <!-- ▒ PRELOADER — Cinematic Identity Reveal ▒ -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__veil" id="intro-veil"></div>
+
+    <div class="preloader__content">
+      <div class="preloader__text-wrap">
+        <h1 class="preloader__name" id="intro-name">
+          <span class="preloader__g-letter" id="intro-g">G</span><span class="preloader__rest-name"
+            id="intro-rest">okulanathan.K</span>
+        </h1>
+        <p class="preloader__tags" id="intro-tags">AI • ML • Digital Marketing • Design • Editing</p>
+      </div>
+    </div>
+
+    <div class="preloader__progress">
+      <div class="preloader__progress-line" id="intro-progress"></div>
+    </div>
+  </div>
+
+  <!-- ▒ NAVIGATION ▒ -->
+  <nav id="navbar" class="navbar">
+    <div class="navbar__inner">
+      <a href="#hero" class="navbar__mark">Gokul anathan.k</a>
+      <ul class="navbar__links hide-mobile">
+        <li><a href="#work" class="navbar__link" data-nav="work">Work</a></li>
+        <li><a href="#about" class="navbar__link" data-nav="about">About</a></li>
+        <li><a href="#contact" class="navbar__link" data-nav="contact">Contact</a></li>
+      </ul>
+      <button class="navbar__toggle hide-desktop" id="nav-toggle" aria-label="Menu" type="button">
+        <span class="navbar__toggle-line"></span>
+        <span class="navbar__toggle-line"></span>
+      </button>
+    </div>
+    <div class="navbar__mobile-menu" id="mobile-menu">
+      <ul class="navbar__mobile-links">
+        <li><a href="#work" class="navbar__mobile-link">Work</a></li>
+        <li><a href="#about" class="navbar__mobile-link">About</a></li>
+        <li><a href="#contact" class="navbar__mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ▒ MAIN ▒ -->
+  <main>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section id="hero" class="hero">
+      <div class="hero__container">
+        <div class="hero__grid">
+          <!-- Hero Blueprint: ML/AI System Architecture -->
+          <div class="blueprint-tech"
+            style="position: absolute; right: -2vw; top: -5vh; opacity: 0.15; pointer-events: none; user-select: none;">
+            <div
+              style="font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.2em; display: flex; flex-direction: column; gap: 10px; border-left: 1px solid var(--accent); padding-left: 10px;">
+              <span>PROMPT</span>
+              <span style="color: var(--accent);">↓</span>
+              <span>CONTEXT [VECTORS]</span>
+              <span style="color: var(--accent);">↓</span>
+              <span>RETRIEVAL [K=5]</span>
+              <span style="color: var(--accent);">↓</span>
+              <span>MODEL LAYER</span>
+            </div>
+            <!-- Matrix visual -->
+            <div
+              style="font-family: var(--font-mono); font-size: 7px; color: var(--text-faint); margin-top: 20px; line-height: 1.5; white-space: pre;">
+              [0.83, -1.32, 0.05, 1.12 ]
+              [-0.23, 0.45, -0.91, -0.01 ]
+              [1.15, 0.09, 0.67, -0.44 ]
+            </div>
+          </div>
+          <div class="hero__text">
+            <span class="hero__role"><span>B.Tech</span> · AI & Data Science Student</span>
+            <h1 class="hero__name">
+              Gokul
+              <span class="hero__name-rest">anathan.k</span>
+            </h1>
+            <p class="hero__desc">
+              Building intelligent solutions and creative digital
+              experiences across AI, Machine Learning, Digital Marketing,
+              Design, and Visual Editing.
+            </p>
+            <div class="blueprint-crosshair" style="margin-left: 2px;"></div>
+            <div class="hero__actions">
+              <a href="#work" class="hero__cta">Explore my work <span aria-hidden="true">→</span></a>
+              <span class="hero__cta-sep" aria-hidden="true"></span>
+              <a href="#contact" class="hero__cta hero__cta--ghost">Connect</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="hero__coord hide-mobile" aria-hidden="true">13.0827°N · 80.2707°E</span>
+      <div class="hero__scroll hide-mobile" aria-hidden="true">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-text">Scroll</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════ 01 ABOUT ═══════════════ -->
+    <section id="about" class="section" data-atmosphere="warm">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">
+            <span class="section-label__num">01</span>
+            <span class="section-label__rule"></span>
+            <span class="section-label__name">About</span>
+          </div>
+        </div>
+
+        <div class="about__layout">
+          <!-- INTRODUCTION -->
+          <div class="about__intro-block">
+            <h2 class="about__statement">
+              I'm a 3rd-year AI & Data Science student curious about how intelligent systems can see, learn, and create.
+            </h2>
+            <p class="about__bio">
+              My work mainly explores Machine Learning, Computer Vision, and Generative AI — from building models and
+              practical AI applications to experimenting with retrieval-based systems and intelligent workflows.
+            </p>
+            <p class="about__bio">
+              Alongside engineering, I'm exploring digital branding, visual design, and video editing — learning how
+              technology and creative thinking can work together to make experiences more useful, clear, and engaging.
+            </p>
+            <p class="about__bio" style="font-weight: 500; color: var(--text);">
+              I learn by building, testing, breaking things, and improving them.
+            </p>
+          </div>
+
+          <!-- TECH / CURRENT FOCUS -->
+          <div class="tech-pipeline-layout" id="tech-layout">
+
+            <div class="pipeline-header">
+              <div class="pipeline-flow-marker">
+                <span class="flow-label">HOW I BUILD</span>
+                <span class="flow-path"><span class="flow-node">DATA</span> <span class="flow-arrow">→</span> <span
+                    class="flow-node">MODEL</span> <span class="flow-arrow">→</span> <span
+                    class="flow-node">SYSTEM</span> <span class="flow-arrow">→</span> <span
+                    class="flow-node">EXPERIENCE</span></span>
+              </div>
+              <p class="pipeline-desc">From understanding data and building intelligent systems to creating usable
+                digital experiences.</p>
+            </div>
+
+            <div class="pipeline-stages">
+              <div class="pipeline-track"></div>
+
+              <!-- 01 CORE -->
+              <div class="pipeline-stage">
+                <div class="stage-node"></div>
+                <div class="stage-content">
+                  <h4 class="stage-num">01 — CORE</h4>
+                  <p class="stage-desc">Working with data, models, and practical AI workflows.</p>
+                  <ul class="stage-skills" data-stage="core">
+                    <li class="skill-pill" data-id="python" data-related="ml,cv,tf,sklearn,flask,streamlit,rag">Python
+                    </li>
+                    <li class="skill-pill" data-id="sql" data-related="mysql,analysis">SQL</li>
+                    <li class="skill-pill" data-id="analysis" data-related="python,sql,ml">Data Analysis</li>
+                    <li class="skill-pill" data-id="ml" data-related="python,tf,sklearn,cv,genai">Machine Learning</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 02 AI SYSTEMS -->
+              <div class="pipeline-stage">
+                <div class="stage-node"></div>
+                <div class="stage-content">
+                  <h4 class="stage-num">02 — AI SYSTEMS</h4>
+                  <p class="stage-desc">Building intelligent systems that understand data, images, and information.</p>
+                  <ul class="stage-skills" data-stage="systems">
+                    <li class="skill-pill" data-id="cv" data-related="opencv,tf,python,video">Computer Vision</li>
+                    <li class="skill-pill" data-id="tf" data-related="ml,cv,python,genai">TensorFlow</li>
+                    <li class="skill-pill" data-id="sklearn" data-related="ml,python,analysis">Scikit-learn</li>
+                    <li class="skill-pill" data-id="opencv" data-related="cv,tf,python">OpenCV</li>
+                    <li class="skill-pill" data-id="genai" data-related="rag,chroma,tf,python,thinking">Generative AI
+                    </li>
+                    <li class="skill-pill" data-id="rag" data-related="genai,chroma,python">RAG</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 03 APPLICATION -->
+              <div class="pipeline-stage">
+                <div class="stage-node"></div>
+                <div class="stage-content">
+                  <h4 class="stage-num">03 — APPLICATION</h4>
+                  <p class="stage-desc">Turning experiments and models into usable applications.</p>
+                  <ul class="stage-skills" data-stage="app">
+                    <li class="skill-pill" data-id="streamlit" data-related="python,ml,cv,rag">Streamlit</li>
+                    <li class="skill-pill" data-id="flask" data-related="python,tf,genai,mysql">Flask</li>
+                    <li class="skill-pill" data-id="mysql" data-related="sql,flask">MySQL</li>
+                    <li class="skill-pill" data-id="chroma" data-related="rag,genai,python">ChromaDB</li>
+                    <li class="skill-pill" data-id="git" data-related="github">Git</li>
+                    <li class="skill-pill" data-id="github" data-related="git,streamlit">GitHub</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 04 CREATIVE -->
+              <div class="pipeline-stage pipeline-stage--creative">
+                <div class="stage-node"></div>
+                <div class="stage-content">
+                  <h4 class="stage-num">04 — CREATIVE</h4>
+                  <p class="stage-desc">Exploring how technology, visual communication, and creativity can work
+                    together.</p>
+                  <ul class="stage-skills" data-stage="creative">
+                    <li class="skill-pill" data-id="video" data-related="cv,design,content,branding">Video Editing</li>
+                    <li class="skill-pill" data-id="design" data-related="video,branding,thinking">Visual Design</li>
+                    <li class="skill-pill" data-id="marketing" data-related="content,branding,thinking">Digital
+                      Marketing</li>
+                    <li class="skill-pill" data-id="content" data-related="marketing,video,branding">Content Creation
+                    </li>
+                    <li class="skill-pill" data-id="branding" data-related="marketing,design,content">Branding</li>
+                    <li class="skill-pill" data-id="thinking" data-related="genai,marketing,design,video">Creative
+                      Thinking</li>
+                  </ul>
+                  <div class="creative-tools">
+                    <span class="tool-label">TOOLS:</span>
+                    <span class="tool-val">CapCut · DaVinci Resolve</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="pipeline-footer">
+              <div class="meta-row">
+                <span class="meta-key">STACK</span>
+                <span class="meta-val">PYTHON · SQL · TENSORFLOW · OPENCV · SCIKIT-LEARN · RAG · STREAMLIT · FLASK ·
+                  MYSQL · CHROMADB · GIT · GITHUB</span>
+              </div>
+              <div class="meta-row meta-row--creative">
+                <span class="meta-key">CREATIVE</span>
+                <span class="meta-val">VIDEO EDITING · VISUAL DESIGN · DIGITAL MARKETING · CONTENT CREATION · BRANDING ·
+                  CREATIVE THINKING</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- STATUS SYSTEM -->
+          <div class="about__status-system">
+            <div class="status-block">
+              <span class="status-label">BUILDING</span>
+              <span class="status-desc">Current projects and applications</span>
+            </div>
+            <div class="status-block">
+              <span class="status-label">LEARNING</span>
+              <span class="status-desc">Skills currently being developed</span>
+            </div>
+            <div class="status-block">
+              <span class="status-label">EXPLORING</span>
+              <span class="status-desc">New areas being investigated</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ 02 WHAT I WORK ACROSS ═══════════════ -->
+    <section id="across" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">
+            <span class="section-label__num">02</span>
+            <span class="section-label__rule"></span>
+            <span class="section-label__name">What I Work Across</span>
+          </div>
+        </div>
+        <div class="across-grid">
+          <div class="across-module">
+            <h3 class="across-heading">AI / Machine Learning</h3>
+            <p class="across-desc">Building and experimenting with machine learning systems, practical AI applications,
+              model workflows, and intelligent automation.</p>
+          </div>
+          <div class="across-module">
+            <h3 class="across-heading">Computer Vision</h3>
+            <p class="across-desc">Working with image-based problems such as classification, visual inspection, and
+              extracting useful information from images.</p>
+          </div>
+          <div class="across-module">
+            <h3 class="across-heading">Generative AI</h3>
+            <p class="across-desc">Exploring RAG, LLM-powered applications, prompt engineering, and AI-assisted
+              workflows.</p>
+          </div>
+          <div class="across-module">
+            <h3 class="across-heading">Digital Marketing</h3>
+            <p class="across-desc">Exploring digital branding, social content, audience-focused communication, and
+              digital strategy.</p>
+          </div>
+          <div class="across-module">
+            <h3 class="across-heading">Design & Visual Editing</h3>
+            <p class="across-desc">Working with visual composition, UI/UX thinking, creative design, video editing, and
+              visual content creation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CURRENTLY EXPLORING (COLLAPSIBLE) ═══════════════ -->
+    <section id="exploring" class="section section--compact">
+      <div class="container">
+        <div class="explore-accordion" id="explore-accordion">
+          <button class="explore-toggle" id="explore-toggle">
+            <span class="explore-toggle-text">CURRENTLY EXPLORING</span>
+            <span class="explore-toggle-icon" id="explore-icon">+</span>
+          </button>
+          <div class="explore-content-wrap" id="explore-content-wrap">
+            <div class="explore-content">
+              <div class="explore-item-detailed">
+                <h4>GENERATIVE AI</h4>
+                <p>RAG · LLM Applications · Prompt Engineering</p>
+              </div>
+              <div class="explore-item-detailed">
+                <h4>AGENTIC SYSTEMS</h4>
+                <p>AI workflows · autonomous task exploration</p>
+              </div>
+              <div class="explore-item-detailed">
+                <h4>COMPUTER VISION</h4>
+                <p>Image classification · visual inspection</p>
+              </div>
+              <div class="explore-item-detailed">
+                <h4>DIGITAL BRANDING</h4>
+                <p>Social content · visual communication</p>
+              </div>
+              <div class="explore-item-detailed">
+                <h4>CREATIVE EDITING</h4>
+                <p>Video editing · visual storytelling</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ BACKGROUND (Timeline) ═══════════════ -->
+    <section id="background" class="section section--compact">
+      <div class="container timeline-container">
+        <div class="section-label" style="margin-bottom: var(--sp-12);">
+          <span class="section-label__name"
+            style="letter-spacing: 0.1em; color: var(--text-dim); text-transform: uppercase; font-family: var(--font-mono); font-size: var(--text-xs);">Background</span>
+        </div>
+        <div class="background-timeline" id="experience">
+
+          <!-- ITEM 1: EDU -->
+          <div class="timeline-row">
+            <div class="tl-left">
+              <span class="tl-date">2024 — 2028</span>
+            </div>
+            <div class="tl-center">
+              <div class="tl-node"></div>
+              <h3 class="tl-title">B.Tech — AI & Data Science</h3>
+              <span class="tl-place">Jeppiaar Institute of Technology</span>
+              <p class="tl-desc">Building a foundation across machine learning, data science, computer vision, software
+                systems, and applied AI.</p>
+            </div>
+            <div class="tl-right">
+              <div class="tl-meta-block">
+                <span class="tl-meta-primary">3RD YEAR · CGPA 8.84</span>
+                <div class="tl-academic-sub">
+                  <span>12TH — 87%</span>
+                  <span>10TH — 90%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 2: EXP -->
+          <div class="timeline-row">
+            <div class="tl-left">
+              <span class="tl-date">NOV 2025</span>
+            </div>
+            <div class="tl-center">
+              <div class="tl-node"></div>
+              <h3 class="tl-title">AI Intern</h3>
+              <span class="tl-place">DigiSailor</span>
+              <p class="tl-desc">Worked with practical AI workflows, exploring data preparation, model experimentation,
+                and application-focused problem solving.</p>
+            </div>
+            <div class="tl-right">
+              <div class="tl-meta-block">
+                <span class="tl-meta-primary">AI / ML · DATA · PRACTICAL APPLICATIONS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 3: NOW -->
+          <div class="timeline-row timeline-row--now">
+            <div class="tl-left">
+              <span class="tl-date" style="color: var(--accent);">NOW</span>
+            </div>
+            <div class="tl-center">
+              <div class="tl-node tl-node--active"></div>
+              <h3 class="tl-title-now">Exploring intelligent systems, computer vision, generative AI, and creative
+                technology.</h3>
+            </div>
+            <div class="tl-right"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ WHAT I BUILD (Transition) ═══════════════ -->
+    <section id="what-i-build" class="section section--compact" style="padding-bottom: var(--sp-24);">
+      <div class="container">
+        <div class="section-label" style="margin-bottom: var(--sp-12);">
+          <span class="section-label__name"
+            style="letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; font-family: var(--font-mono); font-size: var(--text-xs);">What
+            I Build</span>
+        </div>
+        <div class="build-categories">
+          <div class="build-cat">
+            <h3 class="build-cat-title">INTELLIGENT SYSTEMS</h3>
+            <p class="build-cat-desc">Machine Learning, Computer Vision, Generative AI</p>
+          </div>
+          <div class="build-cat">
+            <h3 class="build-cat-title">PRACTICAL APPLICATIONS</h3>
+            <p class="build-cat-desc">AI tools, RAG applications, automation, data-driven systems</p>
+          </div>
+          <div class="build-cat">
+            <h3 class="build-cat-title">CREATIVE EXPERIENCES</h3>
+            <p class="build-cat-desc">Digital branding, visual design, video editing, content experiences</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SELECTED PROJECTS ═══════════════ -->
+    <section id="work" class="section" style="position: relative;">
+
+      <!-- Projects Blueprint: Content/Marketing Flow -->
+      <div class="blueprint-tech"
+        style="position: absolute; left: 2vw; top: 10vh; opacity: 0.08; pointer-events: none; user-select: none;">
+        <div
+          style="font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.1em; display: flex; flex-direction: column; gap: 20px;">
+          <div style="border-bottom: 1px dotted var(--text); padding-bottom: 2px;">CONTENT <span
+              style="float:right;">[T:1]</span></div>
+          <div style="border-bottom: 1px dotted var(--text); padding-bottom: 2px;">AUDIENCE <span
+              style="float:right;">[V:4]</span></div>
+          <div style="border-bottom: 1px dotted var(--text); padding-bottom: 2px;">ENGAGEMENT <span
+              style="float:right;">[C:9]</span></div>
+          <div style="border-bottom: 1px solid var(--accent); padding-bottom: 2px;">CONVERSION <span
+              style="float:right;">[R:2]</span></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">
+            <span class="section-label__num">03</span>
+            <span class="section-label__rule"></span>
+            <span class="section-label__name">Selected Work</span>
+          </div>
+          <h2 class="section-title">Projects</h2>
+        </div>
+        <div class="projects__list">
+          <article class="project-item" data-project="textile-ai">
+            <span class="project-item__num" aria-hidden="true">01</span>
+            <div class="project-item__content">
+              <div class="project-item__left">
+                <h3 class="project-item__title">
+                  Textile AI
+                  <span class="project-item__arrow" aria-hidden="true">→</span>
+                </h3>
+                <p class="project-item__desc">Computer vision system for automated textile quality inspection using
+                  image classification.</p>
+              </div>
+              <div class="project-item__right">
+                <div class="project-item__tags">
+                  <span class="tag">Python</span>
+                  <span class="tag">OpenCV</span>
+                  <span class="tag">TensorFlow</span>
+                </div>
+                <span class="status status--built">Built</span>
+              </div>
+            </div>
+          </article>
+          <article class="project-item" data-project="herbarium-ai">
+            <span class="project-item__num" aria-hidden="true">02</span>
+            <div class="project-item__content">
+              <div class="project-item__left">
+                <h3 class="project-item__title">
+                  HerbariumAI
+                  <span class="project-item__arrow" aria-hidden="true">→</span>
+                </h3>
+                <p class="project-item__desc">RAG-based document retrieval system for botanical specimen information.
+                </p>
+              </div>
+              <div class="project-item__right">
+                <div class="project-item__tags">
+                  <span class="tag">RAG</span>
+                  <span class="tag">ChromaDB</span>
+                  <span class="tag">Gemini API</span>
+                </div>
+                <span class="status status--built">Built</span>
+              </div>
+            </div>
+          </article>
+          <article class="project-item" data-project="fruitsense-ai">
+            <span class="project-item__num" aria-hidden="true">03</span>
+            <div class="project-item__content">
+              <div class="project-item__left">
+                <h3 class="project-item__title">
+                  FruitSenseAI
+                  <span class="project-item__arrow" aria-hidden="true">→</span>
+                </h3>
+                <p class="project-item__desc">Deep learning classification system for fruit identification.</p>
+              </div>
+              <div class="project-item__right">
+                <div class="project-item__tags">
+                  <span class="tag">Python</span>
+                  <span class="tag">TensorFlow</span>
+                  <span class="tag">OpenCV</span>
+                </div>
+                <span class="status status--built">Built</span>
+              </div>
+            </div>
+          </article>
+          <article class="project-item" data-project="post-suggester">
+            <span class="project-item__num" aria-hidden="true">04</span>
+            <div class="project-item__content">
+              <div class="project-item__left">
+                <h3 class="project-item__title">
+                  Post Suggester
+                  <span class="project-item__arrow" aria-hidden="true">→</span>
+                </h3>
+                <p class="project-item__desc">AI-powered content suggestion system using generative AI.</p>
+              </div>
+              <div class="project-item__right">
+                <div class="project-item__tags">
+                  <span class="tag">Python</span>
+                  <span class="tag">Gemini API</span>
+                </div>
+                <span class="status status--built">Built</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section id="contact" class="section contact-section" data-atmosphere="minimal">
+      <div class="container contact-container">
+
+        <!-- Left: 45% Main Text -->
+        <div class="contact-left">
+          <div class="section-header" style="margin-bottom: var(--sp-12);">
+            <div class="section-label">
+              <span class="section-label__num">04</span>
+              <span class="section-label__rule"></span>
+              <span class="section-label__name">Contact</span>
+            </div>
+          </div>
+
+          <h2 class="contact__heading-large">Have something<br />worth building?</h2>
+          <p class="contact__desc-large">
+            Let's turn an idea into something intelligent, useful, and beautifully executed.
+          </p>
+
+          <div class="contact__availability">
+            <div class="availability-dot"></div>
+            <span class="availability-text">AVAILABLE FOR COLLABORATION</span>
+          </div>
+
+          <div class="contact-rail">
+            <a href="mailto:gokulanathan75@gmail.com" class="rail-item">
+              <span class="rail-label">EMAIL</span>
+              <span class="rail-value">gokulanathan75@gmail.com</span>
+              <span class="rail-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="https://www.linkedin.com/in/gokulanathan-k-44a524328/" target="_blank" rel="noopener noreferrer"
+              class="rail-item">
+              <span class="rail-label">LINKEDIN</span>
+              <span class="rail-value">LinkedIn Profile</span>
+              <span class="rail-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="https://github.com/gokulanathank" target="_blank" rel="noopener noreferrer" class="rail-item">
+              <span class="rail-label">GITHUB</span>
+              <span class="rail-value">GitHub Profile</span>
+              <span class="rail-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: 55% Interactive Object -->
+        <div class="contact-right">
+          <div class="contact-radial-system" id="contact-radial">
+            <div class="radial-bg-glow"></div>
+
+            <div class="radial-ring radial-ring--outer"></div>
+            <div class="radial-ring radial-ring--middle"></div>
+            <div class="radial-ring radial-ring--inner"></div>
+            <div class="radial-particles" id="radial-particles"></div>
+
+            <button type="button" class="radial-center" id="radial-center" aria-label="Contact">
+              <span class="radial-center-text" id="radial-text">CONNECT</span>
+              <div class="radial-center-bg"></div>
+            </button>
+
+            <!-- Floating Orbital Labels -->
+            <div class="orbital-label orbital-label--1"><span class="orbital-label-inner">AI / ML</span></div>
+            <div class="orbital-label orbital-label--2"><span class="orbital-label-inner">COMPUTER VISION</span></div>
+            <div class="orbital-label orbital-label--3"><span class="orbital-label-inner">GENERATIVE AI</span></div>
+            <div class="orbital-label orbital-label--4"><span class="orbital-label-inner">DIGITAL DESIGN</span></div>
+            <div class="orbital-label orbital-label--5"><span class="orbital-label-inner">VISUAL EDITING</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ▒ FOOTER ▒ -->
+  <footer class="footer-compact">
+    <div class="footer-compact__line"></div>
+    <div class="footer-compact__inner">
+      <div class="footer-compact__left">Gokul anathan.k</div>
+      <nav class="footer-compact__center">
+        <ul class="footer-compact__nav">
+          <li><a href="#hero">TOP</a></li>
+          <li><a href="#work">WORK</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+      <div class="footer-compact__right">© 2026</div>
+    </div>
+  </footer>
+
+  <!-- ▒ CASE STUDY PANEL ▒ -->
+  <div class="case-study-overlay" id="case-study-overlay"></div>
+  <aside class="case-study" id="case-study" aria-hidden="true">
+    <div class="case-study__close">
+      <button class="case-study__close-btn" id="case-study-close" type="button">Close ✕</button>
+    </div>
+    <div class="case-study__body" id="case-study-content"></div>
+  </aside>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

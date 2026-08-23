@@ -1,0 +1,330 @@
+/* ══════════════════════════════════════════════
+   HERO — Editorial Composition
+   ══════════════════════════════════════════════ */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: var(--sp-16);
+    padding-bottom: var(--sp-12);
+}
+
+.hero__container {
+    max-width: var(--max-w);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    width: 100%;
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--sp-12);
+    align-items: center;
+}
+
+/* ── Left: Identity & Text ── */
+
+.hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+}
+
+.hero__role {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.hero__role span {
+    color: var(--accent);
+}
+
+.hero__name {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--text);
+}
+
+/* "anathan.k" on second line, lighter weight */
+.hero__name-rest {
+    display: block;
+    font-weight: 600;
+    color: var(--text-sub);
+}
+
+.hero__desc {
+    font-size: var(--text-md);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-sub);
+    max-width: 400px;
+}
+
+.hero__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    padding-top: var(--sp-2);
+}
+
+.hero__cta {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    transition: gap var(--dur) var(--ease);
+}
+
+.hero__cta:hover {
+    gap: var(--sp-3);
+}
+
+.hero__cta-sep {
+    width: 1px;
+    height: 14px;
+    background: var(--rule-hover);
+}
+
+.hero__cta--ghost {
+    font-weight: 500;
+    color: var(--text-dim);
+}
+
+.hero__cta--ghost:hover {
+    color: var(--text-sub);
+}
+
+/* ── Right: Portrait — Cinematic Composition ── */
+
+.hero__portrait-wrap {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    perspective: 1000px;
+    /* Prepares for subtle 3D rotational parallax */
+}
+
+.hero__portrait {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    z-index: 2;
+    transform-style: preserve-3d;
+}
+
+/* Volumetric Light Pillar imitating Architectural Environment */
+.hero__portrait::before {
+    content: '';
+    position: absolute;
+    inset: -30% -10%;
+    /* Architectural vertical light column */
+    background: linear-gradient(to right, transparent 0%, rgba(220, 140, 50, 0.05) 30%, rgba(240, 170, 70, 0.15) 70%, transparent 100%);
+    /* Soft top/bottom falloff so it isn't an infinite rectangle */
+    mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+    filter: blur(25px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero__portrait-img-wrap {
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    position: relative;
+
+    /* Flawless Edge Erasure — Portrait completely dissipates into the void natively */
+    mask-image: radial-gradient(ellipse at 50% 40%, black 30%, rgba(0, 0, 0, 0.5) 65%, transparent 95%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 30%, rgba(0, 0, 0, 0.5) 65%, transparent 95%);
+    pointer-events: none;
+}
+
+/* Multi-Stop 3D Relighting Compositor */
+.hero__portrait-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* 1. Deep atmospheric void shadow crashing the left side 
+       2. Sharp cinematic rim highlight wrapping the right shoulder 
+       3. Volumetric warm directional spill bleeding diagonally down from Top-Right 
+    */
+    background:
+        linear-gradient(to right, rgba(10, 10, 12, 0.95) 0%, rgba(10, 10, 12, 0.4) 30%, transparent 60%),
+        linear-gradient(to left, rgba(255, 180, 80, 0.25) 0%, transparent 15%),
+        radial-gradient(circle at 95% 5%, rgba(250, 170, 60, 0.35) 0%, transparent 60%);
+    mix-blend-mode: overlay;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Subtle Film Grain Texture Overlay */
+.hero__portrait-img-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    z-index: 3;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.hero__portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    /* Aligns face bounds comfortably below the top physical border */
+    display: block;
+    filter: grayscale(0.12) contrast(1.05);
+    /* very slightly desaturated */
+    transform: scale(1.55);
+    /* 60/40 target crop prioritizing face/upper-torso */
+    transform-origin: center 22%;
+    /* Maps scale bounds physically to the head */
+    transition: transform var(--dur-slow) var(--ease),
+        filter 0.6s var(--ease);
+}
+
+.hero__portrait-wrap:hover .hero__portrait-img {
+    filter: grayscale(0) contrast(1.05);
+    transform: scale(1.6) translate(0, -1%);
+    /* extremely subtle parallax */
+}
+
+/* Micro-label — editorial detail */
+.hero__portrait-label {
+    position: absolute;
+    top: -8px;
+    left: 40px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    opacity: 0.5;
+}
+
+/* Vertical metadata beside portrait */
+.hero__portrait-meta {
+    position: absolute;
+    bottom: 0;
+    right: calc(-1 * var(--sp-10));
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+/* ── Scroll cue ── */
+
+.hero__scroll {
+    position: absolute;
+    bottom: var(--sp-6);
+    left: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+}
+
+.hero__scroll-line {
+    width: 28px;
+    height: 1px;
+    background: var(--rule-hover);
+}
+
+.hero__scroll-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+/* ── Coordinate detail — discovered, not announced ── */
+.hero__coord {
+    position: absolute;
+    top: var(--sp-24);
+    right: var(--gutter);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    opacity: 0.5;
+}
+
+/* ══ Responsive ══ */
+
+@media (max-width: 991px) {
+    .hero__grid {
+        grid-template-columns: 1fr;
+        gap: var(--sp-10);
+    }
+
+    .hero__portrait-wrap {
+        order: -1;
+        justify-content: flex-start;
+    }
+
+    .hero__portrait {
+        max-width: 260px;
+    }
+
+    .hero__portrait-meta {
+        display: none;
+    }
+
+    .hero__coord {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero {
+        padding-top: var(--sp-24);
+        min-height: auto;
+    }
+
+    .hero__portrait {
+        max-width: 200px;
+    }
+
+    .hero__portrait-img-wrap {
+        aspect-ratio: 4 / 5;
+    }
+
+    .hero__portrait-img {
+        object-position: center 15%;
+        transform: scale(1.35);
+        /* Back off scaling on mobile to preserve vertical bounds */
+        transform-origin: center 20%;
+    }
+
+    .hero__scroll {
+        display: none;
+    }
+
+    .hero__name {
+        font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .hero__portrait-label {
+        display: none;
+    }
+}

@@ -1,0 +1,64 @@
+/* Approach */
+
+.approach__steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--rule);
+}
+
+.approach__step {
+    padding: var(--sp-6) var(--sp-5) var(--sp-6) 0;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+}
+
+.approach__step:last-child {
+    border-right: none;
+}
+
+.approach__step-num {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+}
+
+.approach__step-name {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+}
+
+.approach__step-desc {
+    font-size: var(--text-sm);
+    color: var(--text-dim);
+    line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+    .approach__steps {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .approach__step:nth-child(3) {
+        border-right: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .approach__steps {
+        grid-template-columns: 1fr;
+    }
+
+    .approach__step {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding: var(--sp-4) 0;
+    }
+
+    .approach__step:last-child {
+        border-bottom: none;
+    }
+}
