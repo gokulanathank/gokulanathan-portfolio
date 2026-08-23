@@ -59,7 +59,7 @@
   /* 40px */
   --text-4xl: 3.25rem;
   /* 52px */
-  --text-hero: clamp(3.5rem, 8.5vw, 7.5rem);
+  --text-hero: clamp(2.5rem, 9vw, 7.5rem);
 
   /* ── Spacing ── */
   --sp-1: 0.25rem;

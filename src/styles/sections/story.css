@@ -713,6 +713,12 @@
     padding-top: var(--sp-8);
 }
 
+@media (max-width: 767px) {
+    .about__status-system {
+        grid-template-columns: 1fr;
+    }
+}
+
 .status-block {
     display: flex;
     flex-direction: column;
